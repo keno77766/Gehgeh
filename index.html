@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Geh Geh University • Student Portal • Keno Darlington</title>
+<style>
+  :root{
+    --ink:#0f172a; --paper:#f8fafc; --muted:#64748b; --brand:#7c3aed;
+    --accent:#10b981; --danger:#ef4444; --gold:#b8860b; --card:#ffffff;
+    --ring:rgba(124,58,237,.35); --shadow:0 10px 30px rgba(2,6,23,.08);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --ink:#e5e7eb; --paper:#0b1020; --muted:#94a3b8; --brand:#a78bfa;
+           --accent:#34d399; --danger:#f87171; --gold:#ffd76a; --card:#0f172a; --ring:rgba(167,139,250,.35); }
+    body{ background: radial-gradient(1200px 800px at 20% -10%, rgba(124,58,237,.12), transparent 60%), var(--paper); }
+  }
+  *{ box-sizing:border-box }
+  html,body{ height:100% }
+  body{
+    margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans",
+    "Apple Color Emoji","Segoe UI Emoji"; color:var(--ink); background:var(--paper);
+  }
+  .wrap{ max-width:1100px; margin:auto; padding:20px; }
+  header{
+    display:flex; gap:16px; align-items:center; justify-content:space-between; padding:16px 20px;
+    background:linear-gradient(120deg, rgba(124,58,237,.10), rgba(16,185,129,.10));
+    border:1px solid rgba(124,58,237,.15); border-radius:14px; box-shadow:var(--shadow);
+  }
+  .brand{ display:flex; gap:14px; align-items:center }
+  .crest{
+    width:56px; height:56px; border-radius:12px; display:grid; place-items:center;
+    background:
+      radial-gradient(circle at 30% 30%, rgba(255,255,255,.5), transparent 40%),
+      linear-gradient(135deg, var(--brand), var(--accent));
+    color:white; font-weight:900; letter-spacing:.5px; box-shadow:0 6px 20px rgba(124,58,237,.3);
+  }
+  h1{ font-size:clamp(20px, 2.5vw, 28px); margin:0 }
+  .sub{ color:var(--muted); font-size:14px }
+  .actions{ display:flex; gap:10px; flex-wrap:wrap }
+  button,a.btn{
+    appearance:none; border:1px solid rgba(124,58,237,.35); background:#fff0;
+    color:var(--brand); padding:10px 14px; border-radius:10px; font-weight:600; cursor:pointer;
+    transition:.2s transform, .2s box-shadow; outline:none;
+  }
+  button:hover,a.btn:hover{ box-shadow:0 8px 20px var(--ring); transform:translateY(-1px) }
+  main{ display:grid; grid-template-columns: 1.1fr .9fr; gap:18px; margin-top:18px }
+  @media (max-width: 900px){ main{ grid-template-columns:1fr } }
+  .card{
+    background:var(--card); border:1px solid rgba(124,58,237,.15); border-radius:14px; padding:18px; box-shadow:var(--shadow);
+  }
+  .row{ display:flex; gap:14px; flex-wrap:wrap }
+  .badge{
+    display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius:999px;
+    background:rgba(16,185,129,.08); color:var(--accent); border:1px solid rgba(16,185,129,.25); font-weight:700; font-size:12px;
+  }
+  .danger{ background:rgba(239,68,68,.08); color:var(--danger); border-color:rgba(239,68,68,.25) }
+  .list{ width:100%; border-collapse:collapse; overflow:hidden; border-radius:12px; }
+  .list th, .list td{ padding:12px 14px; border-bottom:1px dashed rgba(124,58,237,.2); text-align:left }
+  .list th{ font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted) }
+  .list tr:last-child td{ border-bottom:none }
+  .stamp{
+    display:inline-flex; align-items:center; gap:10px; padding:8px 12px; border:2px dashed var(--gold);
+    color:var(--gold); border-radius:12px; font-weight:800; letter-spacing:.05em; background:rgba(184,134,11,.08)
+  }
+  .muted{ color:var(--muted) }
+  .grid-2{ display:grid; grid-template-columns:1fr 1fr; gap:14px }
+  @media (max-width:700px){ .grid-2{ grid-template-columns:1fr } }
+  .seal{
+    height:110px; width:110px; border-radius:50%; display:grid; place-items:center;
+    background:
+      radial-gradient(circle at 50% 50%, rgba(255,255,255,.35), transparent 55%),
+      conic-gradient(from 0deg, var(--brand), var(--accent), var(--brand));
+    color:white; font-weight:900; letter-spacing:.08em; text-align:center; border:4px solid rgba(255,255,255,.5)
+  }
+  .watermark{
+    position:relative; overflow:hidden; border-radius:12px; isolation:isolate;
+  }
+  .watermark::after{
+    content:"GEH GEH UNIVERSITY"; position:absolute; inset:0; pointer-events:none; font-weight:900;
+    font-size:clamp(34px, 9vw, 80px); color:rgba(124,58,237,.08); display:grid; place-items:center; transform:rotate(-12deg);
+  }
+  .mono{ font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace }
+  .qr{
+    width:140px; aspect-ratio:1/1; background:
+      linear-gradient(90deg, #000 10px, transparent 10px) 0 0/20px 20px,
+      linear-gradient(#000 10px, transparent 10px) 0 0/20px 20px,
+      radial-gradient(circle at 12px 12px, #000 9px, transparent 10px) 0 0/40px 40px,
+      radial-gradient(circle at 28px 12px, #000 9px, transparent 10px) 0 0/40px 40px,
+      radial-gradient(circle at 12px 28px, #000 9px, transparent 10px) 0 0/40px 40px;
+    border:6px solid #000; border-radius:8px; background-blend-mode:multiply;
+  }
+  footer{ margin:26px 0 10px; text-align:center; color:var(--muted); font-size:12px }
+  .right{ text-align:right }
+  .pill{ padding:.35rem .6rem; background:rgba(124,58,237,.1); color:var(--brand); border:1px solid rgba(124,58,237,.25); border-radius:999px; font-size:12px; font-weight:700 }
+  .flex-between{ display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap }
+  .print-only{ display:none }
+  @media print{
+    header,.actions, .no-print, footer{ display:none !important }
+    .print-only{ display:block }
+    body{ background:white }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="crest">GG</div>
+        <div>
+          <h1>Geh Geh University — Student Portal</h1>
+          <div class="sub">Welcome, <strong>Keno Darlington</strong> • Student ID: <span class="mono" id="sid">GGU-</span></div>
+        </div>
+      </div>
+      <div class="actions">
+        <button onclick="window.print()">Print / Save PDF</button>
+        <button onclick="toggleTheme()">Toggle Theme</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Left: Records -->
+      <section class="card watermark">
+        <div class="flex-between">
+          <h2 style="margin:0">Graduation Record</h2>
+          <span class="stamp">CLASS OF <span id="yr"></span></span>
+        </div>
+        <p class="muted">Official record of graduation and program completion for <strong>Keno Darlington</strong>.</p>
+
+        <table class="list" aria-label="Programs">
+          <thead>
+            <tr><th>Programme</th><th>Credential</th><th>Status</th><th>GPA</th><th>Conferral Date</th></tr>
+          </thead>
+          <tbody id="programs"></tbody>
+        </table>
+
+        <div class="grid-2" style="margin-top:16px">
+          <div class="card" style="box-shadow:none">
+            <h3 style="margin-top:0">Registrar Remarks</h3>
+            <p>All departmental, faculty, and senate requirements have been satisfied. Degree has been conferred and recorded in the central ledger.</p>
+            <div class="row">
+              <span class="badge">No Holds</span>
+              <span class="badge">Good Standing</span>
+              <span class="badge">Alumni Active</span>
+            </div>
+          </div>
+          <div class="card" style="box-shadow:none">
+            <h3 style="margin-top:0">Verification</h3>
+            <p class="muted">Use the fingerprint below to verify this record on request.</p>
+            <div class="row" style="align-items:center; justify-content:space-between">
+              <div>
+                <div class="mono" id="fingerprint" style="font-size:13px; word-break:break-all"></div>
+                <div class="muted" style="font-size:12px; margin-top:6px">Issuer: Geh Geh University • Registrar: <strong>Geh Geh</strong></div>
+              </div>
+              <div class="qr" title="Stylized verification tag (placeholder QR)"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:14px">
+          <div class="card" style="box-shadow:none">
+            <h3 style="margin:0 0 8px">Signatures</h3>
+            <div class="row">
+              <div>
+                <div class="seal">GEH<br>GEH</div>
+                <div class="muted">Principal</div>
+              </div>
+              <div>
+                <div class="seal" style="background:conic-gradient(from 0deg, var(--accent), var(--brand), var(--accent))">KD</div>
+                <div class="muted">Keno Darlington</div>
+              </div>
+            </div>
+          </div>
+          <div class="card right" style="box-shadow:none">
+            <div class="pill">Awarded • First Class Honors</div>
+            <h2 style="margin:8px 0 0">Bachelor of Advanced Gbimology</h2>
+            <p class="muted">With concentrations in Totology, Benology, Knackology, and Wisdom.</p>
+          </div>
+        </div>
+
+        <div class="print-only" style="margin-top:12px; text-align:center; font-style:italic; color:var(--muted)">
+          Printed copy valid only with embossed seal & verification fingerprint.
+        </div>
+      </section>
+
+      <!-- Right: Profile & Tools -->
+      <aside class="card">
+        <h3 style="margin-top:4px">Profile</h3>
+        <table class="list">
+          <tr><th>Name</th><td>Keno Darlington</td></tr>
+          <tr><th>Matric No.</th><td class="mono" id="matric">GGU/GBI/</td></tr>
+          <tr><th>Faculty</th><td>School of Abstract & Practical Sciences</td></tr>
+          <tr><th>Email</th><td>keno.darlington@portal.gehgeh.edu</td></tr>
+          <tr><th>Status</th><td><span class="badge">Graduated</span></td></tr>
+        </table>
+
+        <h3>Transcript Snapshot</h3>
+        <table class="list">
+          <thead><tr><th>Course</th><th>Code</th><th>Grade</th><th>Units</th></tr></thead>
+          <tbody id="transcript"></tbody>
+          <tfoot>
+            <tr><td colspan="3" class="right"><strong>CGPA</strong></td><td id="cgpa">4.80</td></tr>
+          </tfoot>
+        </table>
+
+        <h3>Tools</h3>
+        <div class="row">
+          <button onclick="downloadJSON()">Download JSON Record</button>
+          <button onclick="copyFingerprint()">Copy Fingerprint</button>
+        </div>
+      </aside>
+    </main>
+
+    <footer>© <span id="copyyr"></span> Geh Geh University • All Rights Reserved • Portal v1.0</footer>
+  </div>
+
+<script>
+  // --- Data (editable if needed) ---
+  const student = {
+    name: "Keno Darlington",
+    id: "GGU-" + Math.random().toString(36).slice(2,7).toUpperCase(),
+    matric: "GGU/GBI/" + new Date().getFullYear().toString().slice(-2) + "/" + (1000+Math.floor(Math.random()*9000)),
+    conferral: new Date().toISOString().slice(0,10),
+    programmes: [
+      { name:"Gbimology", credential:"B.Adv. (Gbimology)", status:"Conferred", gpa:4.86 },
+      { name:"Totology", credential:"Minor", status:"Completed", gpa:4.72 },
+      { name:"Benology", credential:"Concentration", status:"Completed", gpa:4.66 },
+      { name:"Knackology", credential:"Certificate", status:"Completed", gpa:4.71 },
+      { name:"Wisdom", credential:"Honours Track", status:"Completed", gpa:4.85 }
+    ],
+    transcript: [
+      { course:"Foundations of Gbimology", code:"GBI 101", grade:"A", units:3 },
+      { course:"Applied Totology", code:"TOT 220", grade:"A-", units:3 },
+      { course:"Benological Systems", code:"BEN 340", grade:"A", units:3 },
+      { course:"Advanced Knackology", code:"KNA 412", grade:"A", units:3 },
+      { course:"Practical Wisdom Lab", code:"WIS 499", grade:"A", units:6 }
+    ]
+  };
+
+  // --- Render helpers ---
+  const fmt = (n)=> Number(n).toFixed(2);
+  document.getElementById('yr').textContent = new Date(student.conferral).getFullYear();
+  document.getElementById('copyyr').textContent = new Date().getFullYear();
+  document.getElementById('sid').textContent = student.id;
+  document.getElementById('matric').textContent = student.matric;
+
+  // Program table
+  const tbody = document.getElementById('programs');
+  student.programmes.forEach(p=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${p.name}</td>
+      <td>${p.credential}</td>
+      <td>${p.status === 'Conferred'
+            ? '<span class="badge">Conferred</span>'
+            : '<span class="badge danger">'+p.status+'</span>'}</td>
+      <td>${fmt(p.gpa)}</td>
+      <td>${student.conferral}</td>`;
+    tbody.appendChild(tr);
+  });
+
+  // Transcript
+  const tt = document.getElementById('transcript');
+  let totalUnits = 0, totalPoints = 0;
+  const gradePts = g=> ({'A':5,'A-':4.7,'B+':4.3,'B':4,'C':3,'D':2,'F':0}[g] ?? 0);
+  student.transcript.forEach(row=>{
+    totalUnits += row.units; totalPoints += gradePts(row.grade) * row.units;
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${row.course}</td><td>${row.code}</td><td>${row.grade}</td><td>${row.units}</td>`;
+    tt.appendChild(tr);
+  });
+  document.getElementById('cgpa').textContent = fmt(totalPoints/totalUnits);
+
+  // Fingerprint (simple reproducible hash)
+  function hash(s){
+    let h = 2166136261; // FNV-like
+    for(let i=0;i<s.length;i++){ h ^= s.charCodeAt(i); h = (h * 16777619) >>> 0; }
+    return ('00000000'+h.toString(16)).slice(-8).toUpperCase();
+  }
+  const fpSource = [
+    student.name, student.id, student.matric,
+    student.programmes.map(p=>p.name).join('|'),
+    student.conferral
+  ].join('•');
+  const fingerprint = "GGU-"+hash(fpSource)+"-"+hash(fpSource.split('').reverse().join(''));
+  document.getElementById('fingerprint').textContent = fingerprint;
+
+  // Utilities
+  function toggleTheme(){
+    const d = document.documentElement;
+    if(d.hasAttribute('data-theme')){
+      d.removeAttribute('data-theme');
+    } else {
+      // Manual dark toggle: flip palette by adding a class (CSS uses prefers-color-scheme by default)
+      d.setAttribute('data-theme','dark');
+      // Quick inline swap for demo (keeps colors readable regardless of user pref)
+      document.documentElement.style.setProperty('--paper', '#0b1020');
+      document.documentElement.style.setProperty('--ink', '#e5e7eb');
+    }
+  }
+  function downloadJSON(){
+    const blob = new Blob([JSON.stringify({student, fingerprint}, null, 2)], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = Object.assign(document.createElement('a'), { href:url, download:'GGU_Keno_Darlington_Record.json' });
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+  }
+  function copyFingerprint(){
+    navigator.clipboard.writeText(fingerprint).then(()=>{
+      alert('Fingerprint copied: ' + fingerprint);
+    },()=>alert('Copy failed. Fingerprint: '+fingerprint));
+  }
+</script>
+</body>
+</html>
